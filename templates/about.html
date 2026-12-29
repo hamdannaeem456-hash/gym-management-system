@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}About Us — IronCore Gym{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">About Us</p>
+        <h1>More Than a Gym</h1>
+        <p class="page-sub">We are a community built around discipline, health and results.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div>
+            <h2 class="section-title left">Our Mission</h2>
+            <p>
+                At IronCore Gym, our mission is to make fitness accessible, enjoyable and
+                sustainable for everyone. We believe that a healthy body builds a healthy
+                mind, and we are committed to providing a welcoming environment where
+                members of all fitness levels can grow stronger every day.
+            </p>
+            <p>
+                Since 2011, we have helped thousands of members transform their lives
+                through expert coaching, quality equipment and a supportive community.
+            </p>
+        </div>
+        <div class="mission-box">
+            <h3>Our Values</h3>
+            <ul class="check-list">
+                <li>Discipline over motivation</li>
+                <li>Progress, not perfection</li>
+                <li>Community and respect</li>
+                <li>Health and safety first</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-sub">Certified professionals dedicated to your success.</p>
+        <div class="grid grid-3">
+            {% for member in team %}
+            <div class="card team-card">
+                <div class="avatar">{{ member.name[0] }}</div>
+                <h3>{{ member.name }}</h3>
+                <p class="role">{{ member.role }}</p>
+                <p class="exp">{{ member.exp }} experience</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Our Facilities</h2>
+        <p class="section-sub">Everything you need for a complete workout.</p>
+        <ul class="facility-list">
+            {% for f in facilities %}
+            <li>{{ f }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}
