@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Membership — IronCore Gym{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">Membership</p>
+        <h1>Choose Your Plan</h1>
+        <p class="page-sub">Flexible plans designed to fit your goals and your budget.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid grid-3 plans">
+            {% for plan in plans %}
+            <div class="card plan-card {% if plan.featured %}featured{% endif %}">
+                {% if plan.featured %}<span class="badge">Most Popular</span>{% endif %}
+                <h3>{{ plan.name }}</h3>
+                <p class="price">Rs. {{ plan.price }}<span>{{ plan.period }}</span></p>
+                <ul class="check-list">
+                    {% for feature in plan.features %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+                <a class="btn {% if plan.featured %}btn-primary{% else %}btn-outline{% endif %}" href="#">Join Now</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="section-title">Included Services</h2>
+        <div class="grid grid-4">
+            <div class="card service-card"><h3>Personal Training</h3><p>One-on-one sessions tailored to your goals.</p></div>
+            <div class="card service-card"><h3>Group Classes</h3><p>Yoga, HIIT, spinning and more every week.</p></div>
+            <div class="card service-card"><h3>Nutrition Plans</h3><p>Custom meal plans from our nutritionists.</p></div>
+            <div class="card service-card"><h3>Recovery Zone</h3><p>Sauna, steam room and stretching area.</p></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
