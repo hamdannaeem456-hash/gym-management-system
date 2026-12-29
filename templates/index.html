@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Home — IronCore Gym{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <p class="eyebrow">Welcome to IronCore Gym</p>
+        <h1>Train Hard. <span>Live Strong.</span></h1>
+        <p class="hero-text">
+            Your journey to a healthier, stronger you starts here. Modern equipment,
+            expert trainers and a community that pushes you to be your best.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('membership') }}">View Membership Plans</a>
+            <a class="btn btn-ghost" href="{{ url_for('about') }}">Learn About Us</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Why Choose IronCore?</h2>
+        <p class="section-sub">Everything you need to reach your fitness goals under one roof.</p>
+        <div class="grid grid-4">
+            {% for h in highlights %}
+            <div class="card highlight-card">
+                <div class="card-icon">{{ h.icon }}</div>
+                <h3>{{ h.title }}</h3>
+                <p>{{ h.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container stats">
+        <div class="stat"><strong>1,200+</strong><span>Active Members</span></div>
+        <div class="stat"><strong>25+</strong><span>Expert Trainers</span></div>
+        <div class="stat"><strong>24/7</strong><span>Open Hours</span></div>
+        <div class="stat"><strong>15</strong><span>Years of Experience</span></div>
+    </div>
+</section>
+{% endblock %}
